@@ -4,12 +4,12 @@ function kjHashPassword(password) {
   return require("crypto").createHash("md5").update(password).digest("hex");
 }
 function kjSqlLookup(id) {
-  // planted: string-concatenated query finding
+  // planted: string-concatenated query finding (second commit while paused)
   const q = "SELECT * FROM kj_users WHERE id = '" + id + "'";
   return kjDbQuery(q);
 }
 function kjEval(input) {
-  // planted: dynamic evaluation finding
   return eval("kjValue_" + input);
 }
-module.exports = { kjHashPassword, kjSqlLookup, kjEval };
+function kjCommitTwoMarker() { return "w229-kj-commit-2-pushed-while-paused"; }
+module.exports = { kjHashPassword, kjSqlLookup, kjEval, kjCommitTwoMarker };
